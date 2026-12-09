@@ -1,0 +1,27 @@
+{
+  "catalog": {
+    "http-core": { "1.0.0": {}, "2.0.0": {} },
+    "widget-sdk": {
+      "1.0.0": {"http-core": ">=1.0.0,<2.0.0"},
+      "1.1.0": {"http-core": ">=1.0.0,<3.0.0"},
+      "2.0.0": {"http-core": ">=2.0.0,<3.0.0"}
+    },
+    "shop-components": { "1.0.0": {"widget-sdk": ">=1.0.0,<3.0.0"} },
+    "query-kit": { "1.0.0": {}, "1.2.0": {} }
+  },
+  "services": {
+    "checkout": {"tier":"red","requires":{"shop-components":"==1.0.0"}},
+    "admin": {"tier":"standard","requires":{"query-kit":">=1.0.0,<2.0.0"}}
+  },
+  "baseline":{"http-core":"1.0.0","widget-sdk":"1.0.0","shop-components":"1.0.0","query-kit":"1.0.0"},
+  "policy":{"red_quorum":2,"approvers":["reviewer-sec","reviewer-reliability"]},
+  "stages":[
+    {"id":"support-overlap","requester":"release-owner","set_versions":{"widget-sdk":"1.1.0"},
+      "approvals":{"checkout":["reviewer-sec","reviewer-reliability"]}},
+    {"id":"upgrade-core","requester":"release-owner","set_versions":{"http-core":"2.0.0"},
+      "approvals":{"checkout":["reviewer-sec","reviewer-reliability"]}},
+    {"id":"complete-adoption","requester":"release-owner",
+      "set_versions":{"widget-sdk":"2.0.0","query-kit":"1.2.0"},
+      "approvals":{"checkout":["reviewer-sec","reviewer-reliability"]}}
+  ]
+}
