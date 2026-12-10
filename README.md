@@ -1,5 +1,7 @@
 # Dependency Upgrade Impact Lab
 
+**Online verification:** [GitHub Actions](https://github.com/KALAISELVISENTHILKUMAR/dependency-upgrade-impact-lab/actions/runs/48584820273) verifies the approved plan and tests compatibility conflicts. It runs on trusted pushes to `main`; it does not deploy a production service.
+
 A transitive dependency can break a service even when it is absent from that service's direct requirements. This lab compares versioned dependency graphs across an ordered upgrade plan, reports a path to each failure, and proposes a dependency-first test sequence. It deals only in supplied synthetic evidence.
 
 ## Run offline
